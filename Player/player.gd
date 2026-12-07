@@ -12,8 +12,10 @@ var dash : float = 166
 var tween 
 var DashVelocity = 0.0  
 var ReadToLower = false
-var knockback: Vector2 =  Vector2.ZERO
-var knockback_timer : float = 0.0 
+var Stuned = false 
+var hook = false
+var MaxHookLenght : float = 200 
+var CurrentHookLenght: float = 0 
 
 
 
@@ -73,21 +75,24 @@ func dash_function():
 		tween = create_tween()
 		tween.tween_property(self,"DashVelocity",0,0.2).set_ease(Tween.EASE_OUT)
 
-func apply_knockback(direction : Vector2, force: float, knockback_duration: float): 
-	knockback = direction * force 
-	knockback_timer  = knockback_duration 
+
 
 
 func _physics_process(delta: float) -> void:
 	if dead : return 
 	
+	if Stuned == true : 
+		
+		# if stunedd it just make the gravity works 
+		if is_on_floor():
+			gravity = lerp(gravity,12.0 , 12.0 * delta)
+		else: 
+			gravity = lerp(gravity, MAX_GRAVITY,12.0 * delta) 
+		
+		velocity.y += gravity
+		move_and_slide()
+		return
 	
-	
-	if knockback_timer > 0.0: 
-		velocity = knockback
-		knockback_timer -= delta
-		if knockback_timer <= 0.0: 
-			knockback = Vector2.ZERO
 	
 	
 	if steam > 0 and ReadToLower == true : 
@@ -95,12 +100,44 @@ func _physics_process(delta: float) -> void:
 		progress_bar.value = steam
 	
 	
-	if Input.is_action_just_pressed("F"):
+	if Input.is_action_just_pressed("Hook1"):
+		use_hook()
+	
+	
+	if Input.is_action_just_pressed("F1") :
 		attack()
 	
 	
-	if Input.is_action_just_pressed("G"):
+	if Input.is_action_just_pressed("G1"):
 		dash_function()
+	
+	
+	
+	if hook == true:
+		if $Icon.flip_h == false : 
+			$Hook.global_position.x += 3
+			CurrentHookLenght += 3 
+		else :
+			$Hook.global_position.x -= 3
+			CurrentHookLenght += 3 
+		
+		if Input.is_action_pressed("Down1"):
+			$Hook.global_position.y += 0.3
+		
+		if Input.is_action_pressed("z1"):
+			$Hook.global_position.y -= 0.3
+		
+		if  CurrentHookLenght > MaxHookLenght:
+			print("done")
+			hook = false
+			$Hook.global_position = $".".global_position
+			$Hook.visible = false
+			CurrentHookLenght = 0 
+		
+		
+		
+		return
+	
 	
 	
 	#calculate gravity 
@@ -110,20 +147,20 @@ func _physics_process(delta: float) -> void:
 		gravity = lerp(gravity, MAX_GRAVITY,12.0 * delta) 
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("z") and is_on_floor():
+	if Input.is_action_just_pressed("z1") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-	elif Input.is_action_just_pressed("z"):
+	elif Input.is_action_just_pressed("z1"):
 		$JumpBufferTimer.start()
 	
 	# add the jump when using the jump buffer also turn the player around 
 	if is_on_floor() and jump_buffer_timer.time_left > 0 : 
 		velocity.y = JUMP_VELOCITY
-	if Input.is_action_pressed("D"):
+	if Input.is_action_pressed("D1"):
 		velocity.x = speed 
 		$Icon.flip_h = false
 		$Melee.scale.x = 1
 		
-	elif  Input.is_action_pressed("Q"):
+	elif  Input.is_action_pressed("Q1"):
 		velocity.x = -speed 
 		$Icon.flip_h = true
 		$Melee.scale.x = -1
@@ -161,6 +198,17 @@ func start_steam_colwdown():
 func _on_lowering_steam_timeout() -> void:
 	ReadToLower = true
 
+func use_hook():
+	print($Hook.global_position)
+	if hook == false :
+		
+		steam += 30 
+		progress_bar.value = steam
+		hook = true 
+		$Hook.visible = true 
+		print($Hook.visible)
+	
+
 
 
 func attack():
@@ -168,12 +216,16 @@ func attack():
 	
 	if attacking == false:
 		attacking = true
-		$Melee.Attacking = true 
+
 		
 		CanDash = false
 		speed = speed /2 
 		$AttackingCooldown.start()
 		await $AttackingCooldown.timeout
+		$Melee.Attacking = true 
+		# me when magic numbers :
+		await  get_tree().create_timer(0.25).timeout
+		
 		speed = speed * 2 
 		attacking = false
 		$Melee.Attacking = false  

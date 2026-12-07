@@ -13,9 +13,10 @@ func _process(delta: float) -> void:
 	
 	if Attacking == true: 
 		
-		if get_overlapping_bodies() and !get_overlapping_bodies() : 
+		if get_overlapping_bodies() : 
 			for i  in  get_overlapping_bodies() :
-				print(i)
+				if i.has_method("take_damage"):
+					i.take_damage()
 				Attacking = false
 		else: 
 			if get_overlapping_areas():
@@ -23,9 +24,7 @@ func _process(delta: float) -> void:
 				for i  in  get_overlapping_areas():
 					print(i)
 					if i.Attacking == true :
-						print(i)
 						
-						var knowback_diraction = ($"..".global_position - i.global_position).normalized()
-						print(knowback_diraction)
-						$"..".apply_knockback(knowback_diraction, 150.0 , 0.12)
+						
+						
 						Attacking = false
