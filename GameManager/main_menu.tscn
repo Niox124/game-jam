@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cut6mr873cbfw"]
+
+[ext_resource type="Shader" uid="uid://dgnumvv64lodd" path="res://GameManager/main_menu.gdshader" id="1_dxh75"]
+[ext_resource type="Texture2D" uid="uid://bacep0q7xk4am" path="res://MenuBackGround.png" id="2_oyvgw"]
+[ext_resource type="Script" uid="uid://cgw27u5bu7aam" path="res://GameManager/2_players.gd" id="3_63hdm"]
+[ext_resource type="Script" uid="uid://cd5olxenhv24f" path="res://GameManager/tutorial.gd" id="3_oyvgw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4aup6"]
+shader = ExtResource("1_dxh75")
+
+[node name="main_menu" type="Control" unique_id=997626943]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuBackGround" type="Sprite2D" parent="." unique_id=1261194817]
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_4aup6")
+position = Vector2(240, 135)
+texture = ExtResource("2_oyvgw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=613466177]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.5
+offset_top = -20.0
+offset_right = 65.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="2players" type="Button" parent="VBoxContainer" unique_id=1498717402]
+layout_mode = 2
+text = "PLAY 2 PLAYERS"
+script = ExtResource("3_63hdm")
+
+[node name="bot" type="Button" parent="VBoxContainer" unique_id=366929209]
+layout_mode = 2
+text = "PLAY AGAINTS A BOT"
+
+[node name="Tutorial" type="Button" parent="VBoxContainer" unique_id=1844802629]
+layout_mode = 2
+text = "TUTORIAL"
+script = ExtResource("3_oyvgw")
+
+[node name="leave" type="Button" parent="VBoxContainer" unique_id=2103235222]
+layout_mode = 2
+text = "LEAVE"

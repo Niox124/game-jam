@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://daf1bxii1b2mw"]
 
 [ext_resource type="PackedScene" uid="uid://bjsj6rr02ck1l" path="res://Player/Player.tscn" id="1_1ipnq"]
+[ext_resource type="Texture2D" uid="uid://b6ih5o8kuwv33" path="res://20jwsfz.png" id="1_nfbja"]
 [ext_resource type="PackedScene" uid="uid://cfmssmpet3w14" path="res://Player/player_2.tscn" id="1_ry4gh"]
 [ext_resource type="Script" uid="uid://bmxfnp21cr746" path="res://GameManager/debug_damage.gd" id="2_8uba0"]
 
@@ -12,6 +13,10 @@
 size = Vector2(27, 36.5)
 
 [node name="Game" type="Node2D" unique_id=951747733]
+
+[node name="20Jwsfz" type="Sprite2D" parent="." unique_id=1155381534]
+position = Vector2(240, 135)
+texture = ExtResource("1_nfbja")
 
 [node name="Flore&Walls" type="Node2D" parent="." unique_id=1613825666]
 rotation = 1.5716406
@@ -44,20 +49,21 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Flore&Walls/StaticBody2D2" unique_id=603454506]
 shape = SubResource("WorldBoundaryShape2D_qmnd2")
 
-[node name="Player2" parent="Flore&Walls" unique_id=1689228977 instance=ExtResource("1_ry4gh")]
-position = Vector2(235.95348, -55.19923)
-rotation = -1.5707964
-
 [node name="Player1" parent="." unique_id=2079493012 instance=ExtResource("1_1ipnq")]
 position = Vector2(252, 210)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=618254056]
-position = Vector2(185.00002, 241)
+position = Vector2(338.00003, 205)
 rotation = -1.5832975
 script = ExtResource("2_8uba0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=151017788]
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_ot400")
+
+[node name="Player2" parent="." unique_id=1689228977 instance=ExtResource("1_ry4gh")]
+position = Vector2(55, 235.99998)
+rotation = 0.00084424025
+scale = Vector2(0.29499996, 0.29499996)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

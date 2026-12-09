@@ -15,6 +15,9 @@ func _process(delta: float) -> void:
 		
 		if get_overlapping_bodies() : 
 			for i  in  get_overlapping_bodies() :
+				if i == $".." : return
+				
+				
 				if i.has_method("take_damage"):
 					i.take_damage()
 				Attacking = false

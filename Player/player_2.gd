@@ -14,7 +14,7 @@ var tween
 var DashVelocity = 0.0  
 var ReadToLower = false
 var Stuned = false 
-
+var dashing = false
 
 
 
@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if steam > 0 and ReadToLower == true : 
-		steam -=  0.2
+		steam -=  0.1
 		progress_bar.value = steam
 	
 	
