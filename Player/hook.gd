@@ -26,7 +26,7 @@ func stop_hooking(steam):
 		$".".visible = false 
 		$".".global_position = $"..".global_position
 		$"..".steam += steam 
-		$"../Stats/CanvasLayer/ProgressBar".value = $"..".steam
+		$"../Stats/CanvasLayer/TextureRect/ProgressBar".value = $"..".steam
 		$"..".check_for_stuned()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

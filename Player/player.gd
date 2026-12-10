@@ -27,7 +27,7 @@ var mutl = 1
 @export var DashCharge : int  = 2 
 
 
-@onready var progress_bar: ProgressBar = $Stats/CanvasLayer/ProgressBar
+@onready var progress_bar: ProgressBar = $Stats/CanvasLayer/TextureRect/ProgressBar
 @onready var jump_buffer_timer: Timer = $JumpBufferTimer
 @onready var GearParent: HBoxContainer = $Stats/Health/HBoxContainer
 @onready var lowering_steam: Timer = $LoweringSteam

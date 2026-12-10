@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://n3b5tkdvnp1o" path="res://icon.svg" id="1_l4h7e"]
 [ext_resource type="Script" uid="uid://dp3pd7gaj8i7p" path="res://Player/player.gd" id="1_q3lat"]
 [ext_resource type="Texture2D" uid="uid://dpb8wu1ymt2qe" path="res://Player/f83db1t.png" id="3_tok1r"]
+[ext_resource type="Texture2D" uid="uid://bejtqf06rblr5" path="res://6pqhfw4.png" id="3_vlldt"]
 [ext_resource type="Script" uid="uid://c0spgjrdw8kg1" path="res://Player/hook.gd" id="4_8g4oa"]
 [ext_resource type="Script" uid="uid://mi2j108s05yw" path="res://Player/melee.gd" id="4_ddoul"]
+[ext_resource type="Texture2D" uid="uid://cblffgxlydmbu" path="res://ktwn51r.png" id="4_s1rgi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ddoul"]
 atlas = ExtResource("3_tok1r")
@@ -39,6 +41,12 @@ animations = [{
 "name": &"Default",
 "speed": 5.0
 }]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vlldt"]
+texture = ExtResource("3_vlldt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s1rgi"]
+texture = ExtResource("4_s1rgi")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ot400"]
 size = Vector2(135.25636, 106)
@@ -124,12 +132,21 @@ animation = &"Default"
 scale = Vector2(0.56, 0.56)
 transform = Transform2D(0.56, 0, 0, 0.56, 0, 0)
 
-[node name="ProgressBar" type="ProgressBar" parent="Stats/CanvasLayer" unique_id=361809148]
-offset_left = 10.0
-offset_top = 401.0
-offset_right = 310.0
-offset_bottom = 428.0
-rotation = 4.712389
+[node name="TextureRect" type="TextureRect" parent="Stats/CanvasLayer" unique_id=385954803]
+offset_left = 5.357143
+offset_top = 100.0
+offset_right = 45.357143
+offset_bottom = 403.5714
+
+[node name="ProgressBar" type="ProgressBar" parent="Stats/CanvasLayer/TextureRect" unique_id=361809148]
+layout_mode = 0
+offset_right = 39.959694
+offset_bottom = 303.56018
+rotation = -6.2831855
+theme_override_styles/background = SubResource("StyleBoxTexture_vlldt")
+theme_override_styles/fill = SubResource("StyleBoxTexture_s1rgi")
+fill_mode = 3
+show_percentage = false
 
 [node name="DashRecharg" type="Timer" parent="." unique_id=2013729091]
 one_shot = true
@@ -163,7 +180,7 @@ texture = ExtResource("1_l4h7e")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hook/Area2D" unique_id=1221076374]
 shape = SubResource("RectangleShape2D_qmnd2")
 
-[connection signal="value_changed" from="Stats/CanvasLayer/ProgressBar" to="." method="_on_progress_bar_value_changed"]
+[connection signal="value_changed" from="Stats/CanvasLayer/TextureRect/ProgressBar" to="." method="_on_progress_bar_value_changed"]
 [connection signal="timeout" from="DashRecharg" to="." method="_on_dash_recharg_timeout"]
 [connection signal="timeout" from="LoweringSteam" to="." method="_on_lowering_steam_timeout"]
 [connection signal="area_entered" from="Hook/Area2D" to="Hook" method="_on_area_2d_area_entered"]
