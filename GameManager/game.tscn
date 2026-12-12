@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bjsj6rr02ck1l" path="res://Player/Player.tscn" id="1_1ipnq"]
 [ext_resource type="Texture2D" uid="uid://b6ih5o8kuwv33" path="res://20jwsfz.png" id="1_nfbja"]
-[ext_resource type="PackedScene" uid="uid://cfmssmpet3w14" path="res://Player/player_2.tscn" id="1_ry4gh"]
 [ext_resource type="Script" uid="uid://bmxfnp21cr746" path="res://GameManager/debug_damage.gd" id="2_8uba0"]
+[ext_resource type="PackedScene" uid="uid://b4q1fileltouh" path="res://Player/Player2.tscn" id="4_nfbja"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ot400"]
 
@@ -61,9 +61,7 @@ script = ExtResource("2_8uba0")
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_ot400")
 
-[node name="Player2" parent="." unique_id=1689228977 instance=ExtResource("1_ry4gh")]
-position = Vector2(55, 235.99998)
-rotation = 0.00084424025
-scale = Vector2(0.29499996, 0.29499996)
+[node name="CharacterBody2D" parent="." unique_id=1689228977 instance=ExtResource("4_nfbja")]
+position = Vector2(59, 219)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

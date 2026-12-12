@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bibh0iy36serp"]
+
+[ext_resource type="Script" uid="uid://bpnx6au1swaiu" path="res://button.gd" id="1_1814c"]
+[ext_resource type="Texture2D" uid="uid://c130g1xq5isb1" path="res://Tutorial2l.png" id="2_1814c"]
+
+[node name="Control" type="Control" unique_id=1805997298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1837745045]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 50.0
+offset_bottom = 39.0
+script = ExtResource("1_1814c")
+
+[node name="Tutorial" type="Sprite2D" parent="." unique_id=1251688033]
+position = Vector2(240, 135)
+texture = ExtResource("2_1814c")

@@ -18,6 +18,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	
 	if area.Attacking : 
 		stop_hooking(30)
+		$"../Creat_sound/Counted".play()
 
 func stop_hooking(steam):
 		hooking = false
@@ -47,6 +48,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		
 		tween.set_ease(Tween.EASE_OUT)
 		tween.tween_property(body,"global_position",target , 0.5)
+		$"../Creat_sound/Slash".play()
 		
 		stop_hooking(0)
 		

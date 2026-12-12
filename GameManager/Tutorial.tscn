@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpnx6au1swaiu" path="res://button.gd" id="1_oapu5"]
 [ext_resource type="Texture2D" uid="uid://6187cvn8k0v0" path="res://Tutorial.png" id="2_61mnl"]
+[ext_resource type="Script" uid="uid://c2afnh76ehbwj" path="res://GameManager/other_moves.gd" id="3_61mnl"]
 
 [node name="Control" type="Control" unique_id=1805997298]
 layout_mode = 3
@@ -21,3 +22,12 @@ script = ExtResource("1_oapu5")
 [node name="Tutorial" type="Sprite2D" parent="." unique_id=1251688033]
 position = Vector2(240, 135)
 texture = ExtResource("2_61mnl")
+
+[node name="OtherMoves" type="Button" parent="." unique_id=688314008]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 216.0
+offset_right = 421.0
+offset_bottom = 247.0
+text = "keyboard controles"
+script = ExtResource("3_61mnl")

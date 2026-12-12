@@ -1,0 +1,310 @@
+[gd_scene format=3 uid="uid://b4q1fileltouh"]
+
+[ext_resource type="Script" uid="uid://d0xou5ybaxoq6" path="res://Player/player_2.gd" id="1_e2mht"]
+[ext_resource type="Texture2D" uid="uid://demh4eop78xfv" path="res://Player2sprites/idle1.png" id="2_xi2p8"]
+[ext_resource type="Texture2D" uid="uid://b72b8no2p3vqe" path="res://Player2sprites/idle2.png" id="3_0t0s0"]
+[ext_resource type="Texture2D" uid="uid://cc0o3y7yxxkmr" path="res://Player2sprites/idle3.png" id="4_kvxvt"]
+[ext_resource type="Texture2D" uid="uid://bnvrejrv2gdxj" path="res://Player2sprites/idle4.png" id="5_rp324"]
+[ext_resource type="Texture2D" uid="uid://ds58rdba1f40x" path="res://Player2sprites/idle5.png" id="6_2qgri"]
+[ext_resource type="Texture2D" uid="uid://burcufmsvspod" path="res://Player2sprites/idle6.png" id="7_rs7pk"]
+[ext_resource type="Texture2D" uid="uid://txuls8i6q6x0" path="res://Player2sprites/idle7.png" id="8_urinw"]
+[ext_resource type="Texture2D" uid="uid://d2vu0fml0h1mf" path="res://Player2sprites/idle8.png" id="9_wo4u8"]
+[ext_resource type="Texture2D" uid="uid://dj1lkf5myf0bk" path="res://Player2sprites/idle9.png" id="10_bes4n"]
+[ext_resource type="Texture2D" uid="uid://bx0b0mf16ll3w" path="res://Player2sprites/idle10.png" id="11_rl6fg"]
+[ext_resource type="Texture2D" uid="uid://bwc0rhgktbegr" path="res://Player2sprites/idle11.png" id="12_v02id"]
+[ext_resource type="Texture2D" uid="uid://d2cus0r4ajk5" path="res://Player2sprites/idle12.png" id="13_q01aa"]
+[ext_resource type="Texture2D" uid="uid://dgsohxgsfclpl" path="res://Player2sprites/idle13.png" id="14_vv4t4"]
+[ext_resource type="Texture2D" uid="uid://byu7v0j5pbx6d" path="res://Player2sprites/idle14.png" id="15_r0d3j"]
+[ext_resource type="Texture2D" uid="uid://dpb8wu1ymt2qe" path="res://Player/f83db1t.png" id="16_2nl5v"]
+[ext_resource type="Texture2D" uid="uid://bejtqf06rblr5" path="res://6pqhfw4.png" id="17_xk5ka"]
+[ext_resource type="Texture2D" uid="uid://cblffgxlydmbu" path="res://ktwn51r.png" id="18_1gnds"]
+[ext_resource type="Script" uid="uid://mi2j108s05yw" path="res://Player/melee.gd" id="19_jd62a"]
+[ext_resource type="Script" uid="uid://c0spgjrdw8kg1" path="res://Player/hook.gd" id="20_gkd1e"]
+[ext_resource type="Texture2D" uid="uid://ck5uuyjjhj0ae" path="res://Player2sprites/Hook.png" id="21_2nl5v"]
+[ext_resource type="AudioStream" uid="uid://cug046l4c0jre" path="res://audio/Basic_Attackmp3.mp3" id="22_146h4"]
+[ext_resource type="AudioStream" uid="uid://k12qj2bh8g7c" path="res://audio/Dash.mp3" id="23_2v251"]
+[ext_resource type="AudioStream" uid="uid://3d7ji7bhxxxd" path="res://audio/Slash.mp3" id="24_645nq"]
+[ext_resource type="AudioStream" uid="uid://bo80grc5g3myg" path="res://audio/Bonk.mp3" id="25_hpgie"]
+[ext_resource type="AudioStream" uid="uid://cf7whkrapygxa" path="res://audio/charge.mp3" id="26_ckoi5"]
+[ext_resource type="AudioStream" uid="uid://bx7nmx0ff62ex" path="res://audio/counted.mp3" id="27_iwj2t"]
+[ext_resource type="Texture2D" uid="uid://dda6c47e27kc1" path="res://Player2sprites/SwordAttack/SwordAttack1.png" id="28_xk5ka"]
+[ext_resource type="Texture2D" uid="uid://bsku5sqalrnce" path="res://Player2sprites/SwordAttack/SwordAttack2.png" id="29_1gnds"]
+[ext_resource type="Texture2D" uid="uid://cx7j54hdkjaso" path="res://Player2sprites/SwordAttack/SwordAttack3.png" id="30_jd62a"]
+[ext_resource type="Texture2D" uid="uid://bkv6t3b7x0kuv" path="res://Player2sprites/SwordAttack/SwordAttack4.png" id="31_gkd1e"]
+[ext_resource type="Texture2D" uid="uid://6qyxkae01gbp" path="res://Player2sprites/SwordAttack/SwordAttack5.png" id="32_y2n56"]
+[ext_resource type="Texture2D" uid="uid://bexaof8obrpmn" path="res://Player2sprites/SwordAttack/SwordAttack6.png" id="33_146h4"]
+[ext_resource type="Texture2D" uid="uid://vmt1lceajl13" path="res://Player2sprites/SwordAttack/SwordAttack7.png" id="34_2v251"]
+[ext_resource type="Texture2D" uid="uid://b55iqwf8fsi2r" path="res://Player2sprites/SwordAttack/SwordAttack8.png" id="35_645nq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qmnd2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xi2p8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0t0s0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kvxvt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rp324")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2qgri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rs7pk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_urinw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wo4u8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_bes4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rl6fg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_v02id")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_q01aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_vv4t4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_r0d3j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ot400"]
+radius = 25.0
+height = 116.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpgie"]
+atlas = ExtResource("16_2nl5v")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uchb5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpgie")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ot400"]
+size = Vector2(135.25636, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnd2"]
+size = Vector2(54.23729, 54.23729)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07ds2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_xk5ka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_1gnds")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_jd62a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_gkd1e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_y2n56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_146h4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_2v251")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_645nq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_xk5ka")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1689228977]
+scale = Vector2(0.295, 0.295)
+script = ExtResource("1_e2mht")
+
+[node name="Icon" type="AnimatedSprite2D" parent="." unique_id=382462317]
+position = Vector2(-9.536743e-07, 9.536743e-07)
+scale = Vector2(3.4883475, 3.4883475)
+sprite_frames = SubResource("SpriteFrames_qmnd2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1703849663]
+shape = SubResource("CapsuleShape2D_ot400")
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=171203705]
+wait_time = 0.12
+one_shot = true
+
+[node name="Stats" type="CanvasLayer" parent="." unique_id=481058131]
+
+[node name="Health" type="CanvasLayer" parent="Stats" unique_id=1043872541]
+offset = Vector2(16.69, 19.1)
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 16.69, 19.1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Stats/Health" unique_id=1158828425]
+custom_minimum_size = Vector2(5, 0)
+offset_left = 163.155
+offset_top = -0.05000019
+offset_right = 304.155
+offset_bottom = 127.95
+scale = Vector2(0.505, 0.505)
+
+[node name="Gear" type="TextureRect" parent="Stats/Health/HBoxContainer" unique_id=323396108]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stats/Health/HBoxContainer/Gear" unique_id=1709082393]
+sprite_frames = SubResource("SpriteFrames_uchb5")
+
+[node name="Gear2" type="TextureRect" parent="Stats/Health/HBoxContainer" unique_id=443261860]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stats/Health/HBoxContainer/Gear2" unique_id=1533418314]
+sprite_frames = SubResource("SpriteFrames_uchb5")
+
+[node name="Gear3" type="TextureRect" parent="Stats/Health/HBoxContainer" unique_id=43316086]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stats/Health/HBoxContainer/Gear3" unique_id=328040275]
+sprite_frames = SubResource("SpriteFrames_uchb5")
+
+[node name="Gear4" type="TextureRect" parent="Stats/Health/HBoxContainer" unique_id=2091597409]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stats/Health/HBoxContainer/Gear4" unique_id=1276807899]
+sprite_frames = SubResource("SpriteFrames_uchb5")
+
+[node name="Gear5" type="TextureRect" parent="Stats/Health/HBoxContainer" unique_id=11382760]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Stats/Health/HBoxContainer/Gear5" unique_id=1114686168]
+sprite_frames = SubResource("SpriteFrames_uchb5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Stats" unique_id=675750810]
+scale = Vector2(0.56, 0.56)
+transform = Transform2D(0.56, 0, 0, 0.56, 0, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Stats/CanvasLayer" unique_id=385954803]
+offset_left = 801.7857
+offset_top = 100.0
+offset_right = 841.7857
+offset_bottom = 403.5714
+
+[node name="ProgressBar" type="TextureProgressBar" parent="Stats/CanvasLayer/TextureRect" unique_id=692670824]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.775, 1.775)
+fill_mode = 3
+texture_under = ExtResource("17_xk5ka")
+texture_progress = ExtResource("18_1gnds")
+
+[node name="DashRecharg" type="Timer" parent="." unique_id=2013729091]
+one_shot = true
+
+[node name="LoweringSteam" type="Timer" parent="." unique_id=344632021]
+wait_time = 6.0
+one_shot = true
+
+[node name="AttackingCooldown" type="Timer" parent="." unique_id=1466581498]
+wait_time = 0.5
+
+[node name="BetwenAttackCooldown" type="Timer" parent="AttackingCooldown" unique_id=1186296139]
+
+[node name="Melee" type="Area2D" parent="." unique_id=345812862]
+script = ExtResource("19_jd62a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Melee" unique_id=1388640411]
+position = Vector2(95.08369, 0)
+shape = SubResource("RectangleShape2D_ot400")
+
+[node name="Hook" type="Node2D" parent="." unique_id=979780]
+visible = false
+script = ExtResource("20_gkd1e")
+
+[node name="Sprite" type="Sprite2D" parent="Hook" unique_id=373437038]
+position = Vector2(-13.559323, 3.3898306)
+rotation = -1.5712974
+scale = Vector2(2.2872748, 2.2872748)
+texture = ExtResource("21_2nl5v")
+
+[node name="Area2D" type="Area2D" parent="Hook" unique_id=1133876356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hook/Area2D" unique_id=1221076374]
+shape = SubResource("RectangleShape2D_qmnd2")
+
+[node name="Creat_sound" type="Node" parent="." unique_id=1629836695]
+
+[node name="BasicAttackmp3" type="AudioStreamPlayer" parent="Creat_sound" unique_id=649582613]
+stream = ExtResource("22_146h4")
+
+[node name="Dash" type="AudioStreamPlayer" parent="Creat_sound" unique_id=1140901791]
+stream = ExtResource("23_2v251")
+
+[node name="Slash" type="AudioStreamPlayer" parent="Creat_sound" unique_id=190273997]
+stream = ExtResource("24_645nq")
+
+[node name="Bonk" type="AudioStreamPlayer" parent="Creat_sound" unique_id=316620001]
+stream = ExtResource("25_hpgie")
+
+[node name="Charge" type="AudioStreamPlayer" parent="Creat_sound" unique_id=8750488]
+stream = ExtResource("26_ckoi5")
+
+[node name="Counted" type="AudioStreamPlayer" parent="Creat_sound" unique_id=1270932137]
+stream = ExtResource("27_iwj2t")
+
+[node name="StunTimer" type="Timer" parent="." unique_id=981123940]
+wait_time = 2.5
+
+[node name="sword" type="AnimatedSprite2D" parent="." unique_id=672024809]
+position = Vector2(50, -3.39)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_07ds2")
+
+[connection signal="timeout" from="DashRecharg" to="." method="_on_dash_recharg_timeout"]
+[connection signal="timeout" from="LoweringSteam" to="." method="_on_lowering_steam_timeout"]
+[connection signal="area_entered" from="Hook/Area2D" to="Hook" method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Hook/Area2D" to="Hook" method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]

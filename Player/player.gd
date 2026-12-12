@@ -27,7 +27,7 @@ var mutl = 1
 @export var DashCharge : int  = 2 
 
 
-@onready var progress_bar: ProgressBar = $Stats/CanvasLayer/TextureRect/ProgressBar
+@onready var progress_bar: TextureProgressBar = $Stats/CanvasLayer/TextureRect/ProgressBar
 @onready var jump_buffer_timer: Timer = $JumpBufferTimer
 @onready var GearParent: HBoxContainer = $Stats/Health/HBoxContainer
 @onready var lowering_steam: Timer = $LoweringSteam
@@ -41,6 +41,7 @@ var GearList : Array[TextureRect]
 
 
 func _ready() -> void: 
+	$Icon.play("default")
 	for child in GearParent.get_children():
 		GearList.append(child)
 
@@ -56,7 +57,6 @@ func take_damage():
 
 func death():
 	dead = true 
-	print("im dead")
 
 func update_gear_list(): 
 	for i in  range(GearList.size()): 
@@ -73,6 +73,8 @@ func dash_function():
 		progress_bar.value = steam
 		check_for_stuned()
 		
+		$Creat_sound/Dash.play()
+		
 		DashCharge -= 1
 		start_steam_colwdown()
 		$DashRecharg.start()
@@ -84,7 +86,9 @@ func dash_function():
 		tween = create_tween()
 		tween.tween_property(self,"DashVelocity",0,dash_time).set_ease(Tween.EASE_OUT)
 
-
+func check_timer():
+	if $StunTimer.time_left > 0 :
+		return true 
 
 
 func _physics_process(delta: float) -> void:
@@ -101,6 +105,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity
 		velocity.x = 0 
 		move_and_slide()
+		
+		if check_timer() == true :
+			$StunTimer.start()
+		
 		return
 	
 	
@@ -137,7 +145,9 @@ func _physics_process(delta: float) -> void:
 		if $Icon.flip_h == false : 
 			$Hook.global_position.x += 3
 			CurrentHookLenght += 3 
+			$Hook/Sprite.flip_v = true 
 		else :
+			$Hook/Sprite.flip_v = false
 			$Hook.global_position.x -= 3
 			CurrentHookLenght += 3 
 		$Hook.hooking = true
@@ -148,12 +158,12 @@ func _physics_process(delta: float) -> void:
 			$Hook.global_position.y -= 0.3
 		
 		if  CurrentHookLenght > MaxHookLenght:
-			print("done")
 			hook = false
 			$Hook.global_position = $".".global_position
 			$Hook.visible = false
 			CurrentHookLenght = 0 
 			$Hook.hooking = false
+			$Creat_sound/Bonk.play()
 		
 		
 		return
@@ -181,7 +191,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = speed 
 		$Icon.flip_h = false
 		$Melee.scale.x = 1
-		
+		$sword.flip_h = false
+		$sword.position.x = 50 
 		
 	elif  Input.is_action_pressed("Q1"):
 		velocity.x = -speed 
@@ -189,6 +200,9 @@ func _physics_process(delta: float) -> void:
 		
 		if  $Icon.flip_h == false:
 			$Icon.flip_h = true
+			$sword.flip_h = true
+			$sword.position.x = -50 
+			
 		
 		DashVelocity = -DashVelocity
 	else  : 
@@ -216,6 +230,7 @@ func double_attacks():
 	dash = 1000
 	dash_time = 1
 	CanDash = true
+	$Creat_sound/Charge.play()
 	
 	await get_tree().create_timer(1.5).timeout
 	if Stuned == false:
@@ -262,14 +277,12 @@ func _on_lowering_steam_timeout() -> void:
 	
 
 func use_hook():
-	print($Hook.global_position)
 	if hook == false :
 		
 		steam += 30 
 		progress_bar.value = steam
 		hook = true 
 		$Hook.visible = true 
-		print($Hook.visible)
 
 
 func check_for_stuned():
@@ -283,7 +296,6 @@ func check_for_stuned():
 		speed = speed * (steam * 0.01)
 		JUMP_VELOCITY = JUMP_VELOCITY - (steam * 0.1)
 		mutl += (steam * 0.01)
-		print(mutl)
 
 
 func attack():
@@ -291,15 +303,20 @@ func attack():
 	
 	if attacking == false:
 		attacking = true
-
+		
+		
+		
 		
 		CanDash = false
 		speed = speed /2 
+		
+		$sword.play("default")
+		$Creat_sound/BasicAttackmp3.play()
 		$AttackingCooldown.start()
 		await $AttackingCooldown.timeout
 		$Melee.Attacking = true 
-		# me when magic numbers :
-		await  get_tree().create_timer(0.25).timeout
+		
+		await  get_tree().create_timer(0.1).timeout
 		
 		speed = speed * 2 
 		attacking = false
@@ -310,3 +327,9 @@ func attack():
 		betwen_attack_cooldown.start()
 		await betwen_attack_cooldown.timeout
 		CanAttack = true
+		$sword.play("new_animation")
+
+
+func _on_stun_timer_timeout() -> void:
+	if steam >= 150:
+		Stuned = false 

@@ -1,25 +1,93 @@
 [gd_scene format=3 uid="uid://bjsj6rr02ck1l"]
 
-[ext_resource type="Texture2D" uid="uid://n3b5tkdvnp1o" path="res://icon.svg" id="1_l4h7e"]
 [ext_resource type="Script" uid="uid://dp3pd7gaj8i7p" path="res://Player/player.gd" id="1_q3lat"]
+[ext_resource type="Texture2D" uid="uid://cxptkcc8jyyxy" path="res://Player1sprites/idle1.png" id="2_x70vp"]
 [ext_resource type="Texture2D" uid="uid://dpb8wu1ymt2qe" path="res://Player/f83db1t.png" id="3_tok1r"]
 [ext_resource type="Texture2D" uid="uid://bejtqf06rblr5" path="res://6pqhfw4.png" id="3_vlldt"]
+[ext_resource type="Texture2D" uid="uid://n1rgnrlkcqj6" path="res://Player1sprites/idle2.png" id="3_wo5nf"]
 [ext_resource type="Script" uid="uid://c0spgjrdw8kg1" path="res://Player/hook.gd" id="4_8g4oa"]
+[ext_resource type="Texture2D" uid="uid://bbj4tj6yvca57" path="res://Player1sprites/idle3.png" id="4_croik"]
 [ext_resource type="Script" uid="uid://mi2j108s05yw" path="res://Player/melee.gd" id="4_ddoul"]
 [ext_resource type="Texture2D" uid="uid://cblffgxlydmbu" path="res://ktwn51r.png" id="4_s1rgi"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ddoul"]
-atlas = ExtResource("3_tok1r")
-region = Rect2(0, 64, 32, 32)
+[ext_resource type="Texture2D" uid="uid://cstm4r7t8ica5" path="res://Player1sprites/idle4.png" id="5_bgaaw"]
+[ext_resource type="Texture2D" uid="uid://bos12etjfr2ju" path="res://Player1sprites/idle5.png" id="6_gv3fu"]
+[ext_resource type="Texture2D" uid="uid://dsg1chunuckfv" path="res://Player1sprites/idle6.png" id="7_xu7fl"]
+[ext_resource type="Texture2D" uid="uid://c1xuxi0vox3x6" path="res://Player1sprites/idle7.png" id="8_78fhc"]
+[ext_resource type="AudioStream" uid="uid://cug046l4c0jre" path="res://audio/Basic_Attackmp3.mp3" id="8_p7tob"]
+[ext_resource type="Texture2D" uid="uid://dygprgvhwdmur" path="res://Player1sprites/idle8.png" id="9_4n5ed"]
+[ext_resource type="AudioStream" uid="uid://k12qj2bh8g7c" path="res://audio/Dash.mp3" id="9_dm7nj"]
+[ext_resource type="AudioStream" uid="uid://3d7ji7bhxxxd" path="res://audio/Slash.mp3" id="10_3mea3"]
+[ext_resource type="Texture2D" uid="uid://x5itmeq3yk3p" path="res://Player1sprites/idle9.png" id="10_yf47d"]
+[ext_resource type="AudioStream" uid="uid://bo80grc5g3myg" path="res://audio/Bonk.mp3" id="11_7v5gs"]
+[ext_resource type="Texture2D" uid="uid://dr7hrytsjnvdx" path="res://Player1sprites/idle10.png" id="11_jvfa1"]
+[ext_resource type="AudioStream" uid="uid://cf7whkrapygxa" path="res://audio/charge.mp3" id="12_8sa4y"]
+[ext_resource type="Texture2D" uid="uid://b34ebyea8vcs3" path="res://Player1sprites/idle11.png" id="12_ib3vm"]
+[ext_resource type="AudioStream" uid="uid://bx7nmx0ff62ex" path="res://audio/counted.mp3" id="13_3nb2p"]
+[ext_resource type="Texture2D" uid="uid://4c5j3b8vubwe" path="res://Player1sprites/idle12.png" id="13_vtj8b"]
+[ext_resource type="Texture2D" uid="uid://c8qhflp6wraxl" path="res://Player1sprites/idle13.png" id="14_rqaa0"]
+[ext_resource type="Texture2D" uid="uid://5vd1pvtkwv18" path="res://Player1sprites/idle14.png" id="15_o1b5h"]
+[ext_resource type="Texture2D" uid="uid://bkb2wsht0323g" path="res://Player1sprites/hook.png" id="21_4n5ed"]
+[ext_resource type="Texture2D" uid="uid://dda6c47e27kc1" path="res://Player2sprites/SwordAttack/SwordAttack1.png" id="28_eu7rt"]
+[ext_resource type="Texture2D" uid="uid://bsku5sqalrnce" path="res://Player2sprites/SwordAttack/SwordAttack2.png" id="29_nm06d"]
+[ext_resource type="Texture2D" uid="uid://cx7j54hdkjaso" path="res://Player2sprites/SwordAttack/SwordAttack3.png" id="30_vhfjx"]
+[ext_resource type="Texture2D" uid="uid://bkv6t3b7x0kuv" path="res://Player2sprites/SwordAttack/SwordAttack4.png" id="31_kveqs"]
+[ext_resource type="Texture2D" uid="uid://6qyxkae01gbp" path="res://Player2sprites/SwordAttack/SwordAttack5.png" id="32_d3djb"]
+[ext_resource type="Texture2D" uid="uid://bexaof8obrpmn" path="res://Player2sprites/SwordAttack/SwordAttack6.png" id="33_lre2g"]
+[ext_resource type="Texture2D" uid="uid://vmt1lceajl13" path="res://Player2sprites/SwordAttack/SwordAttack7.png" id="34_1a3po"]
+[ext_resource type="Texture2D" uid="uid://b55iqwf8fsi2r" path="res://Player2sprites/SwordAttack/SwordAttack8.png" id="35_r04tr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qmnd2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ddoul")
+"texture": ExtResource("2_x70vp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wo5nf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_croik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bgaaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gv3fu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xu7fl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_78fhc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4n5ed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_yf47d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_jvfa1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ib3vm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vtj8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rqaa0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_o1b5h")
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
 "speed": 5.0
 }]
 
@@ -42,17 +110,51 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vlldt"]
-texture = ExtResource("3_vlldt")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s1rgi"]
-texture = ExtResource("4_s1rgi")
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ot400"]
 size = Vector2(135.25636, 106)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnd2"]
 size = Vector2(54.23729, 54.23729)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07ds2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_eu7rt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_nm06d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_vhfjx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_kveqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_d3djb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_lre2g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_1a3po")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_r04tr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_eu7rt")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1689228977]
 scale = Vector2(0.295, 0.295)
@@ -138,15 +240,14 @@ offset_top = 100.0
 offset_right = 45.357143
 offset_bottom = 403.5714
 
-[node name="ProgressBar" type="ProgressBar" parent="Stats/CanvasLayer/TextureRect" unique_id=361809148]
+[node name="ProgressBar" type="TextureProgressBar" parent="Stats/CanvasLayer/TextureRect" unique_id=692670824]
 layout_mode = 0
-offset_right = 39.959694
-offset_bottom = 303.56018
-rotation = -6.2831855
-theme_override_styles/background = SubResource("StyleBoxTexture_vlldt")
-theme_override_styles/fill = SubResource("StyleBoxTexture_s1rgi")
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.775, 1.775)
 fill_mode = 3
-show_percentage = false
+texture_under = ExtResource("3_vlldt")
+texture_progress = ExtResource("4_s1rgi")
 
 [node name="DashRecharg" type="Timer" parent="." unique_id=2013729091]
 one_shot = true
@@ -172,16 +273,47 @@ visible = false
 script = ExtResource("4_8g4oa")
 
 [node name="Sprite" type="Sprite2D" parent="Hook" unique_id=373437038]
-scale = Vector2(0.25079456, 0.25079456)
-texture = ExtResource("1_l4h7e")
+position = Vector2(-13.559323, 3.3898306)
+rotation = -1.5712974
+scale = Vector2(2.2872748, 2.2872748)
+texture = ExtResource("21_4n5ed")
 
 [node name="Area2D" type="Area2D" parent="Hook" unique_id=1133876356]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hook/Area2D" unique_id=1221076374]
 shape = SubResource("RectangleShape2D_qmnd2")
 
-[connection signal="value_changed" from="Stats/CanvasLayer/TextureRect/ProgressBar" to="." method="_on_progress_bar_value_changed"]
+[node name="Creat_sound" type="Node" parent="." unique_id=1629836695]
+
+[node name="BasicAttackmp3" type="AudioStreamPlayer" parent="Creat_sound" unique_id=649582613]
+stream = ExtResource("8_p7tob")
+
+[node name="Dash" type="AudioStreamPlayer" parent="Creat_sound" unique_id=1140901791]
+stream = ExtResource("9_dm7nj")
+
+[node name="Slash" type="AudioStreamPlayer" parent="Creat_sound" unique_id=190273997]
+stream = ExtResource("10_3mea3")
+
+[node name="Bonk" type="AudioStreamPlayer" parent="Creat_sound" unique_id=316620001]
+stream = ExtResource("11_7v5gs")
+
+[node name="Charge" type="AudioStreamPlayer" parent="Creat_sound" unique_id=8750488]
+stream = ExtResource("12_8sa4y")
+
+[node name="Counted" type="AudioStreamPlayer" parent="Creat_sound" unique_id=1270932137]
+stream = ExtResource("13_3nb2p")
+
+[node name="StunTimer" type="Timer" parent="." unique_id=981123940]
+wait_time = 2.5
+
+[node name="sword" type="AnimatedSprite2D" parent="." unique_id=672024809]
+position = Vector2(50, -3.39)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_07ds2")
+animation = &"new_animation"
+
 [connection signal="timeout" from="DashRecharg" to="." method="_on_dash_recharg_timeout"]
 [connection signal="timeout" from="LoweringSteam" to="." method="_on_lowering_steam_timeout"]
 [connection signal="area_entered" from="Hook/Area2D" to="Hook" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Hook/Area2D" to="Hook" method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]
